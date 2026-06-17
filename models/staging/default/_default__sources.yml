@@ -1,0 +1,92 @@
+sources:
+  - name: default
+    description: "Выгрузка данных из 1С КА"
+    database: default
+    schema: public
+    tables:
+      - name: calls
+      - name: car_mileage
+      - name: division
+      - name: doc_car_servise
+      - name: error_salers
+      - name: etl_11_partner
+        description: "Таблица с данными обо всех партнерах из 1С КА. Содержит информацию о каждом партнере, нормализованных данных (имя и телефон), а также флаги о его статусах."
+        columns:
+          - name: partner_key
+            description: "Уникальный идентификатор партнера в 1С КА."
+          - name: partner_first_name
+            description: "Имя партнера, нормализованное для удобства анализа."
+          - name: partner_phone
+            description: "Телефон партнера, нормализованный для удобства анализа."
+          - name: partner_name
+            description: "Наименование партнера, нормализованное для удобства анализа."
+          - name: name_for_check
+            description: "Имя партнера, используемое для проверки."
+          - name: partner_first_name_old
+            description: "Старое имя партнера, если оно было изменено."
+          - name: partner_phone_old
+            description: "Старый телефон партнера, если он был изменен."
+          - name: gender
+            description: "Пол партнера."
+          - name: birth_date
+            description: "Дата рождения партнера."
+          - name: email
+            description: "Email партнера."
+          - name: date_of_registration
+            description: "Дата регистрации партнера."
+          - name: period_registration
+            description: "Период регистрации партнера."
+          - name: manager_of_partner
+            description: "Менеджер партнера."
+          - name: divizion_registration
+            description: "Подразделение, где зарегистрирован партнер."
+          - name: type_base
+            description: "Тип базы данных партнера."
+          - name: type_of_partner
+            description: "Тип партнера."
+          - name: is_natural_person
+            description: "Флаг, указывающий, является ли партнер физическим лицом (1) или нет (0)."
+          - name: is_correct_name
+            description: "Флаг, указывающий, является ли имя партнера корректным (1) или нет (0)."
+          - name: is_correct_phone
+            description: "Флаг, указывающий, является ли телефон партнера корректным (1) или нет (0)."
+          - name: dupl_phone
+            description: "Флаг, указывающий, является ли телефон партнера дубликатом (1) или нет (0)."
+          - name: no_call
+            description: "Флаг, указывающий, не нужно ли звонить партнеру (1) или нет (0)."
+          - name: is_email
+            description: "Флаг, указывающий, есть ли у партнера email (1) или нет (0)."
+          - name: is_buyer
+            description: "Флаг, указывающий, является ли партнер покупателем (1) или нет (0)."
+          - name: is_supplier
+            description: "Флаг, указывающий, является ли партнер поставщиком (1) или нет (0)."
+          - name: is_worker
+            description: "Флаг, указывающий, является ли партнер сотрудником (1) или нет (0)."
+          - name: is_card_worker
+            description: "Флаг, указывающий, является ли партнер клиентом карты сотрудника (1) или нет (0)."
+          - name: is_card_bonus_point
+            description: "Флаг, указывающий, является ли партнер клиентом карты бонусных баллов (1) или нет (0)."
+          - name: is_card_profi
+            description: "Флаг, указывающий, является ли партнер клиентом профильной карты (1) или нет (0)."
+          - name: count_active_cards
+            description: "Количество активных карт партнера."
+          - name: count_autos
+            description: "Количество автомобилей партнера."
+          - name: count_bonus_points
+            description: "Количество бонусных баллов партнера."
+      - name: etl_66_partners_for_mailing
+      - name: first_servise
+      - name: guests_count
+      - name: list_bad_name
+      - name: my_first_dbt_model
+      - name: products
+      - name: products_bad_name
+      - name: products_date_audit
+      - name: promo_codes_created
+      - name: promo_codes_mailing
+      - name: promo_codes_used
+      - name: sales
+        description: "Таблица с детализованными данными о продажах. Содержит информацию о каждой продаже, включая дату, сумму, товар и продавца."
+      - name: sales_count
+      - name: sellers
+      - name: serviсe_execute
